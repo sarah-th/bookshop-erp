@@ -9,9 +9,16 @@ use BezhanSalleh\LanguageSwitch\Http\Middleware\SwitchLanguageLocale;
 use App\Filament\Pages\Reports\ReportPage;
 use Illuminate\Http\Request;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Public website (same language as the admin panel's language switch).
+Route::get('/', fn () => view('welcome'))->middleware(SwitchLanguageLocale::class)->name('home');
+
+Route::get('/lang/{locale}', function (string $locale) {
+    abort_unless(in_array($locale, ['ar', 'en'], true), 404);
+    session()->put('locale', $locale);
+    cookie()->queue(cookie()->forever('filament_language_switch_locale', $locale));
+
+    return redirect()->back(fallback: route('home'));
+})->name('lang.switch');
 
 // Print views: logged-in users only.
 Route::middleware('auth')->group(function () {
