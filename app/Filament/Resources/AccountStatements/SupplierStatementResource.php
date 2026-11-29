@@ -7,6 +7,7 @@ use App\Enums\PaymentMethod;
 use App\Enums\StatementType;
 use App\Filament\Resources\AccountStatements\Pages\SupplierStatements;
 use App\Filament\Support\FilamentAuth;
+use App\Filament\Support\ExcelDownload;
 use App\Models\AccountStatement;
 use App\Models\Supplier;
 use Filament\Actions\DeleteAction;
@@ -154,6 +155,9 @@ class SupplierStatementResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->headerActions([
+                ExcelDownload::action('supplier-statements', fn () => self::excelColumns()),
+            ])
             ->filters([
                 SelectFilter::make('supplier_id')
                     ->label(__('Supplier'))
@@ -173,9 +177,25 @@ class SupplierStatementResource extends Resource
                 BulkActionGroup::make([
                     DeleteBulkAction::make()
                         ->visible(fn () => FilamentAuth::isAdmin()),
+                    ExcelDownload::bulkAction('supplier-statements', fn () => self::excelColumns()),
                 ]),
             ])
             ->defaultSort('date', 'desc');
+    }
+
+    /** Columns for the "Download Excel" buttons. */
+    private static function excelColumns(): array
+    {
+        return [
+            ExcelDownload::text('id', '#'),
+            ExcelDownload::date('date', __('Date')),
+            ExcelDownload::text('supplier.name', __('Supplier')),
+            ExcelDownload::number('amount', __('Amount')),
+            ExcelDownload::text('currency.code', __('Currency')),
+            ExcelDownload::enum('payment_method', __('Payment Method')),
+            ExcelDownload::text('reference', __('Reference')),
+            ExcelDownload::text('notes', __('Notes')),
+        ];
     }
 
     public static function getRelations(): array { return []; }

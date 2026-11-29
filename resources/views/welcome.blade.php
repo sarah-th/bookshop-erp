@@ -36,8 +36,10 @@
             margin-bottom: 10px;
         }
 
-        .emoji {
-            font-size: 4rem;
+        .logo {
+            max-width: 220px;
+            width: 100%;
+            height: auto;
             margin-bottom: 20px;
         }
 
@@ -73,7 +75,7 @@
 </head>
 <body>
     <div class="container">
-        <div class="emoji">📚</div>
+        <img src="{{ asset('images/FBC_logo_darkblue.png') }}" alt="Future Book Center logo" class="logo">
         <h1>Future Book Center</h1>
         <a href="/admin" class="btn">Login to Admin Panel</a>
         <div class="footer">

@@ -11,7 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Guests hitting an "auth" route outside the panel (e.g. print links) go to the Filament login.
+        $middleware->redirectGuestsTo(fn () => \Filament\Facades\Filament::getPanel('admin')->getLoginUrl());
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

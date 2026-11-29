@@ -251,11 +251,11 @@
         <table class="header-table">
             <tr>
                 {{-- Logo --}}
-                <td class="logo-cell">
+                <!-- <td class="logo-cell">
                     <div class="logo-placeholder">
                         FCB<br>Future<br>Book<br>Center
                     </div>
-                </td>
+                </td> -->
 
                 {{-- Quotation Title --}}
                 <td class="title-cell">
@@ -285,13 +285,13 @@
         <table class="address-table">
             <tr>
                 {{-- Billing Address --}}
-                <td class="address-col">
+                <!-- <td class="address-col">
                     <h4>BILLING ADDRESS</h4>
                     <p style="font-weight:bold;">{{ $quotation->client->name }}</p>
                     <p>{{ $quotation->client->address }}</p>
                     <p>{{ $quotation->client->phone }}</p>
                     <p>{{ $quotation->client->email }}</p>
-                </td>
+                </td> -->
 
                 {{-- Shipping Address (same as billing) --}}
                 <td class="address-col">

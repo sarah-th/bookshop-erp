@@ -164,16 +164,6 @@ class BookResource extends Resource
                     ->sortable()
                     ->copyable(),
 
-                TextColumn::make('supplier.name')
-                    ->label(__('Supplier'))
-                    ->searchable()
-                    ->sortable(),
-
-                TextColumn::make('publisher.name')
-                    ->label(__('Publisher'))
-                    ->searchable()
-                    ->sortable(),
-
                 TextColumn::make('level')
                     ->label(__('Level'))
                     ->badge()

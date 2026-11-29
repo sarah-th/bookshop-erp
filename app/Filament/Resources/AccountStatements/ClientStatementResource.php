@@ -7,6 +7,7 @@ use App\Enums\PaymentMethod;
 use App\Enums\StatementType;
 use App\Filament\Resources\AccountStatements\Pages\ClientStatements;
 use App\Filament\Support\FilamentAuth;
+use App\Filament\Support\ExcelDownload;
 use App\Models\AccountStatement;
 use App\Models\Client;
 use Filament\Actions\DeleteAction;
@@ -26,10 +27,6 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
-use pxlrbt\FilamentExcel\Actions\Tables\ExportAction;
-use pxlrbt\FilamentExcel\Actions\Tables\ExportBulkAction;
-use pxlrbt\FilamentExcel\Exports\ExcelExport;
-use pxlrbt\FilamentExcel\Columns\Column;
 
 class ClientStatementResource extends Resource
 {
@@ -159,29 +156,7 @@ class ClientStatementResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->headerActions([
-                ExportAction::make()
-                    ->label(__('Export'))
-                    ->exports([
-                        ExcelExport::make()
-                            ->fromTable()
-                            ->withFilename(fn () => 'client-statements-' . now()->format('Y-m-d'))
-                            ->withColumns([
-                                Column::make('date')
-                                    ->heading(__('Date')),
-                                Column::make('client.name')
-                                    ->heading(__('Client')),
-                                Column::make('amount')
-                                    ->heading(__('Amount')),
-                                Column::make('currency.code')
-                                    ->heading(__('Currency')),
-                                Column::make('payment_method')
-                                    ->heading(__('Payment Method')),
-                                Column::make('reference')
-                                    ->heading(__('Reference')),
-                                Column::make('notes')
-                                    ->heading(__('Notes')),
-                            ]),
-                    ]),
+                ExcelDownload::action('client-statements', fn () => self::excelColumns()),
             ])
             ->filters([
                 SelectFilter::make('client_id')
@@ -202,15 +177,25 @@ class ClientStatementResource extends Resource
                 BulkActionGroup::make([
                     DeleteBulkAction::make()
                         ->visible(fn () => FilamentAuth::isAdmin()),
-                    ExportBulkAction::make()
-                        ->exports([
-                            ExcelExport::make()
-                                ->fromTable()
-                                ->withFilename(fn () => 'client-statements-selected-' . now()->format('Y-m-d')),
-                        ]),
+                    ExcelDownload::bulkAction('client-statements', fn () => self::excelColumns()),
                 ]),
             ])
             ->defaultSort('date', 'desc');
+    }
+
+    /** Columns for the "Download Excel" buttons. */
+    private static function excelColumns(): array
+    {
+        return [
+            ExcelDownload::text('id', '#'),
+            ExcelDownload::date('date', __('Date')),
+            ExcelDownload::text('client.name', __('Client')),
+            ExcelDownload::number('amount', __('Amount')),
+            ExcelDownload::text('currency.code', __('Currency')),
+            ExcelDownload::enum('payment_method', __('Payment Method')),
+            ExcelDownload::text('reference', __('Reference')),
+            ExcelDownload::text('notes', __('Notes')),
+        ];
     }
 
     public static function getRelations(): array { return []; }

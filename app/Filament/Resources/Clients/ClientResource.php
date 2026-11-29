@@ -23,6 +23,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use HasAdminOnlyDelete;
 use App\Filament\Support\FilamentAuth;
+use App\Filament\Support\ExcelDownload;
 
 class ClientResource extends Resource
 {
@@ -141,6 +142,9 @@ class ClientResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->headerActions([
+                ExcelDownload::action('clients', fn () => self::excelColumns()),
+            ])
             ->filters([
                 SelectFilter::make('type')
                     ->label(__('Type'))
@@ -157,8 +161,23 @@ class ClientResource extends Resource
             ->bulkActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make()->visible(fn () => FilamentAuth::isAdmin()),
+                    ExcelDownload::bulkAction('clients', fn () => self::excelColumns()),
                 ]),
             ]);
+    }
+
+    /** Columns for the "Download Excel" buttons. */
+    private static function excelColumns(): array
+    {
+        return [
+            ExcelDownload::text('id', '#'),
+            ExcelDownload::text('name', __('Name')),
+            ExcelDownload::enum('type', __('Type')),
+            ExcelDownload::text('phone', __('Phone')),
+            ExcelDownload::text('email', __('Email')),
+            ExcelDownload::text('address', __('Address')),
+            ExcelDownload::enum('payment_method', __('Payment Method')),
+        ];
     }
 
     public static function getRelations(): array

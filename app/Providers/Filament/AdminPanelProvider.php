@@ -35,6 +35,8 @@ class AdminPanelProvider extends PanelProvider
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->pages([
                 \App\Filament\Pages\Dashboard::class,
+                ...\App\Filament\Pages\Reports\ReportPage::PAGES,
+                \App\Filament\Pages\Reports\BooksStatementReport::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([

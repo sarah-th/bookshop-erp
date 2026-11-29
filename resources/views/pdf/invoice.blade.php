@@ -250,12 +250,12 @@
         {{-- ══ HEADER ══ --}}
         <table class="header-table">
             <tr>
-                {{-- Logo --}}
+                <!-- {{-- Logo --}}
                 <td class="logo-cell">
                     <div class="logo-placeholder">
                         FCB<br>Future<br>Book<br>Center
                     </div>
-                </td>
+                </td> -->
 
                 {{-- Quotation Title --}}
                 <td class="title-cell">
@@ -271,7 +271,6 @@
 
                 {{-- Company Arabic Name --}}
                 <td class="company-name-cell">
-                    <!-- <div class="company-name-ar">المكتبــة الدوليــة للغـات</div> -->
                     <div style="text-align: center;">
                         <img src="{{ public_path('images/FBC_logo_darkblue.png') }}" style="width: 120px;">
                     </div>
@@ -285,13 +284,13 @@
         <table class="address-table">
             <tr>
                 {{-- Billing Address --}}
-                <td class="address-col">
+                <!-- <td class="address-col">
                     <h4>BILLING ADDRESS</h4>
                     <p style="font-weight:bold;">{{ $invoice->client->name }}</p>
                     <p>{{ $invoice->client->address }}</p>
                     <p>{{ $invoice->client->phone }}</p>
                     <p>{{ $invoice->client->email }}</p>
-                </td>
+                </td> -->
 
                 {{-- Shipping Address (same as billing) --}}
                 <td class="address-col">

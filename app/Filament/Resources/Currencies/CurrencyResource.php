@@ -11,6 +11,8 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Forms\Components\TextInput;
+use Filament\Notifications\Notification;
+use Illuminate\Support\Collection;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -103,13 +105,49 @@ class CurrencyResource extends Resource
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make(),
-                DeleteAction::make()->visible(fn () => FilamentAuth::isAdmin()),
+                self::guardDelete(DeleteAction::make()),
             ])
             ->bulkActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make()->visible(fn () => FilamentAuth::isAdmin()),
+                    self::guardBulkDelete(DeleteBulkAction::make()),
                 ]),
             ]);
+    }
+
+    /** Admin-only delete that refuses currencies still used by books or payments. */
+    public static function guardDelete(DeleteAction $action): DeleteAction
+    {
+        return $action
+            ->visible(fn () => FilamentAuth::isAdmin())
+            ->before(function (DeleteAction $action, Currency $record) {
+                if ($record->isInUse()) {
+                    self::notifyInUse([$record->code]);
+                    $action->cancel();
+                }
+            });
+    }
+
+    public static function guardBulkDelete(DeleteBulkAction $action): DeleteBulkAction
+    {
+        return $action
+            ->visible(fn () => FilamentAuth::isAdmin())
+            ->before(function (DeleteBulkAction $action, Collection $records) {
+                $inUse = $records->filter(fn (Currency $currency) => $currency->isInUse());
+
+                if ($inUse->isNotEmpty()) {
+                    self::notifyInUse($inUse->pluck('code')->all());
+                    $action->cancel();
+                }
+            });
+    }
+
+    private static function notifyInUse(array $codes): void
+    {
+        Notification::make()
+            ->title(__('Currency in use'))
+            ->body(__('These currencies are used by books or payments and cannot be deleted: :codes', ['codes' => implode(', ', $codes)]))
+            ->danger()
+            ->send();
     }
 
     public static function getRelations(): array

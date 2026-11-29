@@ -17,4 +17,15 @@ class Currency extends Model
     {
         return $this->hasMany(Book::class);
     }
+
+    public function accountStatements(): HasMany
+    {
+        return $this->hasMany(AccountStatement::class);
+    }
+
+    /** A currency used by books or payments can't be deleted (the database blocks it). */
+    public function isInUse(): bool
+    {
+        return $this->books()->exists() || $this->accountStatements()->exists();
+    }
 }
