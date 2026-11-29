@@ -119,11 +119,7 @@ class SupplierResource extends Resource
 
                 TextColumn::make('payment_method')
                     ->label(__('Payment Method'))
-                    ->badge()
-                    ->color(fn (PaymentMethod $state): string => match ($state) {
-                        PaymentMethod::CASH => 'success',
-                        PaymentMethod::CREDIT => 'warning',
-                    }),
+                    ->badge(),
 
                 TextColumn::make('created_at')
                     ->label(__('Created At'))

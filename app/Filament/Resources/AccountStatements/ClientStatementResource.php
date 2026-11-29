@@ -26,6 +26,10 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use pxlrbt\FilamentExcel\Actions\Tables\ExportAction;
+use pxlrbt\FilamentExcel\Actions\Tables\ExportBulkAction;
+use pxlrbt\FilamentExcel\Exports\ExcelExport;
+use pxlrbt\FilamentExcel\Columns\Column;
 
 class ClientStatementResource extends Resource
 {
@@ -154,6 +158,31 @@ class ClientStatementResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->headerActions([
+                ExportAction::make()
+                    ->label(__('Export'))
+                    ->exports([
+                        ExcelExport::make()
+                            ->fromTable()
+                            ->withFilename(fn () => 'client-statements-' . now()->format('Y-m-d'))
+                            ->withColumns([
+                                Column::make('date')
+                                    ->heading(__('Date')),
+                                Column::make('client.name')
+                                    ->heading(__('Client')),
+                                Column::make('amount')
+                                    ->heading(__('Amount')),
+                                Column::make('currency.code')
+                                    ->heading(__('Currency')),
+                                Column::make('payment_method')
+                                    ->heading(__('Payment Method')),
+                                Column::make('reference')
+                                    ->heading(__('Reference')),
+                                Column::make('notes')
+                                    ->heading(__('Notes')),
+                            ]),
+                    ]),
+            ])
             ->filters([
                 SelectFilter::make('client_id')
                     ->label(__('Client'))
@@ -168,11 +197,17 @@ class ClientStatementResource extends Resource
                 EditAction::make(),
                 DeleteAction::make()
                     ->visible(fn () => FilamentAuth::isAdmin()),
-            ])
+            ])         
             ->bulkActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make()
                         ->visible(fn () => FilamentAuth::isAdmin()),
+                    ExportBulkAction::make()
+                        ->exports([
+                            ExcelExport::make()
+                                ->fromTable()
+                                ->withFilename(fn () => 'client-statements-selected-' . now()->format('Y-m-d')),
+                        ]),
                 ]),
             ])
             ->defaultSort('date', 'desc');
