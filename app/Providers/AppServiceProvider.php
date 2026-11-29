@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use BezhanSalleh\LanguageSwitch\Enums\Placement;
 use BezhanSalleh\LanguageSwitch\LanguageSwitch;
@@ -31,5 +32,8 @@ class AppServiceProvider extends ServiceProvider
                 ->circular()
                 ->visible(insidePanels: true, outsidePanels: true);
         });
+
+        // PDF templates: @ar($text) or @ar($text, $maxCharsPerLine) prints text with Arabic shaped for dompdf.
+        Blade::directive('ar', fn (string $expression) => "<?php echo \\App\\Support\\PdfArabic::text({$expression}); ?>");
     }
 }

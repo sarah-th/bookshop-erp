@@ -286,8 +286,8 @@
                 {{-- Billing Address --}}
                 <!-- <td class="address-col">
                     <h4>BILLING ADDRESS</h4>
-                    <p style="font-weight:bold;">{{ $invoice->client->name }}</p>
-                    <p>{{ $invoice->client->address }}</p>
+                    <p style="font-weight:bold;">@ar($invoice->client->name, 40)</p>
+                    <p>@ar($invoice->client->address, 40)</p>
                     <p>{{ $invoice->client->phone }}</p>
                     <p>{{ $invoice->client->email }}</p>
                 </td> -->
@@ -295,8 +295,8 @@
                 {{-- Shipping Address (same as billing) --}}
                 <td class="address-col">
                     <h4>SHIPPING ADDRESS</h4>
-                    <p style="font-weight:bold;">{{ $invoice->client->name }}</p>
-                    <p>{{ $invoice->client->address }}</p>
+                    <p style="font-weight:bold;">@ar($invoice->client->name, 40)</p>
+                    <p>@ar($invoice->client->address, 40)</p>
                     <p>{{ $invoice->client->phone }}</p>
                     <p>{{ $invoice->client->email }}</p>
                 </td>
@@ -330,10 +330,10 @@
             <tbody>
                 @foreach($invoice->items as $item)
                 <tr>
-                    <td>{{ $item->book->publisher->name ?? '-' }}</td>
+                    <td>@ar($item->book->publisher->name ?? '-', 20)</td>
                     <td class="text-center">{{ $item->book->isbn }}</td>
-                    <td>{{ $item->book->name }}</td>
-                    <td class="text-center">{{ $invoice->client->name }}</td>
+                    <td>@ar($item->book->name, 38)</td>
+                    <td class="text-center">@ar($invoice->client->name, 14)</td>
                     <td class="text-center">{{ $item->quantity }}</td>
                     <td class="text-right">{{ number_format($item->unit_price, 2) }}</td>
                     <td class="text-center">{{ $item->discount }}</td>
@@ -376,7 +376,7 @@
                     <p>Delivery Period: 6-8 weeks from receiving the stamped order</p>
                     <p>Validity period: 15 days from: {{ $invoice->date->format('d/m/Y') }}</p>
                     @if($invoice->notes)
-                        <p style="margin-top:5px;">{{ $invoice->notes }}</p>
+                        <p style="margin-top:5px;">@ar($invoice->notes, 80)</p>
                     @endif
                     <p>Payment Terms: 50% in advance, 25% after one month from order date, 25% on delivery</p>
                     <p>Prices may change without prior notice</p>
