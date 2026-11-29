@@ -327,7 +327,7 @@ class QuotationResource extends Resource
 
                 TextColumn::make('subtotal')
                     ->label(__('Subtotal'))
-                    ->money('EGP')
+                    ->money('EGP', locale: 'en')
                     ->sortable(),
 
                 TextColumn::make('general_discount')
@@ -337,7 +337,7 @@ class QuotationResource extends Resource
 
                 TextColumn::make('total')
                     ->label(__('Total'))
-                    ->money('EGP')
+                    ->money('EGP', locale: 'en')
                     ->sortable()
                     ->weight('bold'),
 

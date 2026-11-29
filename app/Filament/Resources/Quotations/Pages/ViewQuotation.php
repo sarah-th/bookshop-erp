@@ -81,7 +81,7 @@ class ViewQuotation extends ViewRecord
 
                                 TextEntry::make('unit_price')
                                     ->label(__('Unit Price'))
-                                    ->money('EGP')
+                                    ->money('EGP', locale: 'en')
                                     ->columnSpan(2),
 
                                 TextEntry::make('discount')
@@ -91,7 +91,7 @@ class ViewQuotation extends ViewRecord
 
                                 TextEntry::make('net_value')
                                     ->label(__('Net Value'))
-                                    ->money('EGP')
+                                    ->money('EGP', locale: 'en')
                                     ->weight(FontWeight::Bold)
                                     ->columnSpan(2),
                             ])
@@ -104,7 +104,7 @@ class ViewQuotation extends ViewRecord
                     ->schema([
                         TextEntry::make('subtotal')
                             ->label(__('Subtotal'))
-                            ->money('EGP'),
+                            ->money('EGP', locale: 'en'),
 
                         TextEntry::make('general_discount')
                             ->label(__('General Discount %'))
@@ -112,11 +112,11 @@ class ViewQuotation extends ViewRecord
 
                         TextEntry::make('general_discount_amount')
                             ->label(__('Discount Amount'))
-                            ->money('EGP'),
+                            ->money('EGP', locale: 'en'),
 
                         TextEntry::make('total')
                             ->label(__('Total'))
-                            ->money('EGP')
+                            ->money('EGP', locale: 'en')
                             ->weight(FontWeight::Bold),
                     ])
                     ->columns(4)
