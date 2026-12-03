@@ -264,11 +264,11 @@
                     </div>
                 </td>
 
-                {{-- Company Arabic Name --}}
+                {{-- Company logo --}}
                 <td class="company-name-cell">
                     <!-- <div class="company-name-ar">المكتبــة الدوليــة للغـات</div> -->
                     <div style="text-align: center;">
-                        <img src="{{ public_path('images/FBC_logo_darkblue.png') }}" style="width: 120px;">
+                        @include('pdf.partials.company-logo')
                     </div>
                 </td>
             </tr>
