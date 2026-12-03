@@ -45,4 +45,9 @@ class EditQuotation extends EditRecord
             'total' => $subtotal - $discountAmount,
         ]);
     }
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
 }

@@ -16,4 +16,9 @@ class EditSupplier extends EditRecord
             SupplierResource::guardDelete(DeleteAction::make()),
         ];
     }
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
 }

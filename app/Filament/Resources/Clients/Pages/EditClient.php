@@ -16,4 +16,9 @@ class EditClient extends EditRecord
             ClientResource::guardDelete(DeleteAction::make()),
         ];
     }
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
 }

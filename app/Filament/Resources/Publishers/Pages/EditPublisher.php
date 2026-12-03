@@ -16,4 +16,9 @@ class EditPublisher extends EditRecord
             PublisherResource::guardDelete(DeleteAction::make()),
         ];
     }
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
 }

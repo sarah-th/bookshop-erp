@@ -16,4 +16,9 @@ class EditCurrency extends EditRecord
             CurrencyResource::guardDelete(DeleteAction::make()),
         ];
     }
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
 }
