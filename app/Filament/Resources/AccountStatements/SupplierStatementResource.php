@@ -3,7 +3,7 @@
 
 namespace App\Filament\Resources\AccountStatements;
 
-use App\Enums\PaymentMethod;
+use App\Filament\Support\PaymentMethodFields;
 use App\Enums\StatementType;
 use App\Filament\Resources\AccountStatements\Pages\SupplierStatements;
 use App\Filament\Support\FilamentAuth;
@@ -81,11 +81,7 @@ class SupplierStatementResource extends Resource
                             ->required()
                             ->native(false),
 
-                        Select::make('payment_method')
-                            ->label(__('Payment Method'))
-                            ->options(PaymentMethod::class)
-                            ->required()
-                            ->native(false),
+                        PaymentMethodFields::select(withDefault: false),
 
                         TextInput::make('reference')
                             ->label(__('Reference'))
@@ -132,11 +128,7 @@ class SupplierStatementResource extends Resource
                     ->color('gray')
                     ->sortable(),
 
-                TextColumn::make('payment_method')
-                    ->label(__('Payment Method'))
-                    ->badge()
-                    ->color(fn (PaymentMethod $state) => $state->getColor())
-                    ->sortable(),
+                PaymentMethodFields::column(),
 
                 TextColumn::make('reference')
                     ->label(__('Reference'))
@@ -163,9 +155,7 @@ class SupplierStatementResource extends Resource
                     ->label(__('Supplier'))
                     ->relationship('supplier', 'name'),
 
-                SelectFilter::make('payment_method')
-                    ->label(__('Payment Method'))
-                    ->options(PaymentMethod::class),
+                PaymentMethodFields::filter(),
             ])
             ->recordActions([
                 ViewAction::make(),
@@ -192,7 +182,7 @@ class SupplierStatementResource extends Resource
             ExcelDownload::text('supplier.name', __('Supplier')),
             ExcelDownload::number('amount', __('Amount')),
             ExcelDownload::text('currency.code', __('Currency')),
-            ExcelDownload::enum('payment_method', __('Payment Method')),
+            ExcelDownload::text('paymentMethod.label', __('Payment Method')),
             ExcelDownload::text('reference', __('Reference')),
             ExcelDownload::text('notes', __('Notes')),
         ];

@@ -2,7 +2,6 @@
 
 namespace App\Reports;
 
-use App\Enums\PaymentMethod;
 use App\Models\Currency;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -52,12 +51,13 @@ class StatementDetail extends TabularReport
                     'payment' => null,
                 ]))
             ->concat((clone $payments)->whereDate('date', '>=', $from)->whereDate('date', '<=', $to)
-                ->get(['id', 'date', 'amount', 'payment_method', 'reference', 'notes'])
+                ->with('paymentMethod')
+                ->get(['id', 'date', 'amount', 'payment_method_id', 'reference', 'notes'])
                 ->map(fn ($payment) => [
                     'date' => Carbon::parse($payment->date),
                     'order' => 1,
                     'id' => $payment->id,
-                    'description' => __('Payment').($payment->payment_method instanceof PaymentMethod ? ' – '.$payment->payment_method->getLabel() : ''),
+                    'description' => __('Payment').($payment->paymentMethod ? ' – '.$payment->paymentMethod->label : ''),
                     'reference' => $payment->reference ?: ($payment->notes ?: ''),
                     'document' => null,
                     'payment' => (float) $payment->amount,

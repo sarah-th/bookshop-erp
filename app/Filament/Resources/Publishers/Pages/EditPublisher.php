@@ -13,7 +13,7 @@ class EditPublisher extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            PublisherResource::guardDelete(DeleteAction::make()),
         ];
     }
 }

@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use Database\Seeders\Concerns\Rand;
-use App\Models\Book;
 use App\Models\Invoice;
 use App\Models\PurchaseInvoice;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -22,8 +21,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        if ((Book::exists() || Invoice::exists() || PurchaseInvoice::exists())
-            && ! $this->command->confirm('The database already has books/invoices. Add demo data on top of it?', false)) {
+        if ((Invoice::exists() || PurchaseInvoice::exists())
+            && ! $this->command->confirm('The database already has invoices. Add demo data on top of it?', false)) {
             $this->command->warn('Seeding cancelled. Use "php artisan migrate:fresh --seed" on a database you can wipe.');
 
             return;
@@ -35,10 +34,7 @@ class DatabaseSeeder extends Seeder
         DB::transaction(fn () => $this->call([
             UserSeeder::class,
             CurrencySeeder::class,
-            PublisherSeeder::class,
-            SupplierSeeder::class,
-            ClientSeeder::class,
-            BookSeeder::class,
+            // Books, publishers, suppliers, clients, payment methods, levels and categories are imported by migrations.
             PurchaseInvoiceSeeder::class,
             QuotationSeeder::class,
             InvoiceSeeder::class,

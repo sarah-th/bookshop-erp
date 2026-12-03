@@ -2,8 +2,8 @@
 
 namespace App\Filament\Pages\Reports;
 
-use App\Enums\BookCategory;
-use App\Enums\BookLevel;
+use App\Models\BookCategory;
+use App\Models\BookLevel;
 use App\Filament\Support\ExcelDownload;
 use App\Models\Book;
 use Filament\Pages\Page;
@@ -92,13 +92,13 @@ class BooksStatementReport extends Page implements HasTable
                     ->searchable()
                     ->preload(),
 
-                SelectFilter::make('category')
+                SelectFilter::make('book_category_id')
                     ->label(__('Category'))
-                    ->options(BookCategory::class),
+                    ->options(fn () => BookCategory::options()),
 
-                SelectFilter::make('level')
+                SelectFilter::make('book_level_id')
                     ->label(__('Level'))
-                    ->options(BookLevel::class),
+                    ->options(fn () => BookLevel::options()),
 
                 TernaryFilter::make('in_stock')
                     ->label(__('Stock'))

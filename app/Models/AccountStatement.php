@@ -3,7 +3,6 @@
 
 namespace App\Models;
 
-use App\Enums\PaymentMethod;
 use App\Enums\StatementType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -16,7 +15,7 @@ class AccountStatement extends Model
         'supplier_id',
         'date',
         'amount',
-        'payment_method',
+        'payment_method_id',
         'reference',
         'notes',
         'currency_id',
@@ -25,7 +24,6 @@ class AccountStatement extends Model
     protected $casts = [
         'date'           => 'date',
         'type'           => StatementType::class,
-        'payment_method' => PaymentMethod::class,
     ];
 
     public function client(): BelongsTo
@@ -47,5 +45,10 @@ class AccountStatement extends Model
     public function currency(): BelongsTo
     {
         return $this->belongsTo(Currency::class);
+    }
+
+    public function paymentMethod(): BelongsTo
+    {
+        return $this->belongsTo(PaymentMethod::class);
     }
 }

@@ -21,7 +21,10 @@ class PurchaseInvoiceSeeder extends Seeder
         $planned = [];
 
         // 1. Opening stock: every seeded book is bought once in the first month.
-        foreach (Supplier::with('books')->get() as $supplier) {
+        // Imported books that have a cost (a few have 0 in the sheet).
+        $priced = fn ($q) => $q->where('cost', '>', 0);
+
+        foreach (Supplier::with(['books' => $priced])->get() as $supplier) {
             foreach ($supplier->books->groupBy('currency_id') as $books) {
                 foreach ($books->chunk(8) as $chunk) {
                     $planned[] = [
@@ -37,7 +40,7 @@ class PurchaseInvoiceSeeder extends Seeder
         }
 
         // 2. Restocks spread over the rest of the year.
-        $suppliers = Supplier::has('books')->with('books')->get();
+        $suppliers = Supplier::whereHas('books', $priced)->with(['books' => $priced])->get();
         for ($i = 0; $i < self::RESTOCK_INVOICES; $i++) {
             $supplier = $suppliers->random();
             $books = $supplier->books->groupBy('currency_id')->random();

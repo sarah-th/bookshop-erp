@@ -27,6 +27,11 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
+            ->brandName('Future Book Center')
+            ->brandLogo(fn () => asset('images/FBC_logo_web.png'))
+            ->darkModeBrandLogo(fn () => asset('images/FBC_logo_web_white.png'))
+            ->brandLogoHeight('2.75rem')
+            ->favicon(asset('images/favicon-64.png'))
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->login()
             ->colors([
@@ -37,6 +42,7 @@ class AdminPanelProvider extends PanelProvider
                 \App\Filament\Pages\Dashboard::class,
                 ...\App\Filament\Pages\Reports\ReportPage::PAGES,
                 \App\Filament\Pages\Reports\BooksStatementReport::class,
+                \App\Filament\Pages\CompanySettings::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([

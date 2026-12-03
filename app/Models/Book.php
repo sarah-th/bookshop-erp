@@ -2,8 +2,6 @@
 
 namespace App\Models;
 
-use App\Enums\BookCategory;
-use App\Enums\BookLevel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -15,8 +13,8 @@ class Book extends Model
         'isbn',
         'supplier_id',
         'publisher_id',
-        'level',
-        'category',
+        'book_level_id',
+        'book_category_id',
         'current_quantity',
         'last_purchase',
         'last_sell',
@@ -25,8 +23,6 @@ class Book extends Model
     ];
 
     protected $casts = [
-        'level' => BookLevel::class,
-        'category' => BookCategory::class,
         'last_purchase' => 'date',
         'last_sell' => 'date',
         'cost' => 'decimal:2',
@@ -50,5 +46,17 @@ class Book extends Model
     public function currency(): BelongsTo
     {
         return $this->belongsTo(Currency::class);
+    }
+
+    /** The book's category (COURSE BOOK, GRAMMAR, …). */
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(BookCategory::class, 'book_category_id');
+    }
+
+    /** The book's level / stage (K G, PRIMARY, …). */
+    public function level(): BelongsTo
+    {
+        return $this->belongsTo(BookLevel::class, 'book_level_id');
     }
 }

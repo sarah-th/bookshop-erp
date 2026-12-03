@@ -10,6 +10,8 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Forms\Components\TextInput;
+use Filament\Notifications\Notification;
+use Illuminate\Support\Collection;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -56,7 +58,12 @@ class PublisherResource extends Resource
                             ->label(__('Name'))
                             ->required()
                             ->maxLength(255),
+
+                        TextInput::make('description')
+                            ->label(__('Description (Arabic)'))
+                            ->maxLength(255),
                     ])
+                    ->columns(2)
                     ->columnSpanFull(),
             ]);
     }
@@ -66,12 +73,22 @@ class PublisherResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('id')
-                    ->label('#')
+                    ->label(__('Code'))
                     ->sortable(),
 
                 TextColumn::make('name')
                     ->label(__('Name'))
                     ->searchable()
+                    ->sortable(),
+
+                TextColumn::make('description')
+                    ->label(__('Description (Arabic)'))
+                    ->placeholder('-')
+                    ->searchable(),
+
+                TextColumn::make('books_count')
+                    ->label(__('Books'))
+                    ->counts('books')
                     ->sortable(),
 
                 TextColumn::make('created_at')
@@ -84,13 +101,49 @@ class PublisherResource extends Resource
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make(),
-                DeleteAction::make()->visible(fn () => FilamentAuth::isAdmin()),
+                self::guardDelete(DeleteAction::make()),
             ])
             ->bulkActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make()->visible(fn () => FilamentAuth::isAdmin()),
+                    self::guardBulkDelete(DeleteBulkAction::make()),
                 ]),
             ]);
+    }
+
+    /** Admin-only delete that refuses publishers that still have books. */
+    public static function guardDelete(DeleteAction $action): DeleteAction
+    {
+        return $action
+            ->visible(fn () => FilamentAuth::isAdmin())
+            ->before(function (DeleteAction $action, Publisher $record) {
+                if ($record->isInUse()) {
+                    self::notifyInUse([$record->name]);
+                    $action->cancel();
+                }
+            });
+    }
+
+    public static function guardBulkDelete(DeleteBulkAction $action): DeleteBulkAction
+    {
+        return $action
+            ->visible(fn () => FilamentAuth::isAdmin())
+            ->before(function (DeleteBulkAction $action, Collection $records) {
+                $inUse = $records->filter(fn (Publisher $publisher) => $publisher->isInUse());
+
+                if ($inUse->isNotEmpty()) {
+                    self::notifyInUse($inUse->pluck('name')->all());
+                    $action->cancel();
+                }
+            });
+    }
+
+    private static function notifyInUse(array $names): void
+    {
+        Notification::make()
+            ->title(__('Publisher in use'))
+            ->body(__('These publishers have books and cannot be deleted: :names', ['names' => implode(', ', $names)]))
+            ->danger()
+            ->send();
     }
 
     public static function getRelations(): array

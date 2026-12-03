@@ -2,8 +2,8 @@
 
 namespace App\Filament\Resources\Books;
 
-use App\Enums\BookCategory;
-use App\Enums\BookLevel;
+use App\Models\BookCategory;
+use App\Models\BookLevel;
 use App\Filament\Resources\Books\Pages;
 use App\Models\Book;
 use App\Models\Publisher;
@@ -86,16 +86,16 @@ class BookResource extends Resource
                             ->required()
                             ->native(false),
 
-                        Select::make('level')
+                        Select::make('book_level_id')
                             ->label(__('Level'))
-                            ->options(BookLevel::class)
+                            ->options(fn () => BookLevel::options())
                             ->required()
                             ->searchable()
                             ->native(false),
 
-                        Select::make('category')
+                        Select::make('book_category_id')
                             ->label(__('Category'))
-                            ->options(BookCategory::class)
+                            ->options(fn () => BookCategory::options())
                             ->required()
                             ->searchable()
                             ->native(false),
@@ -164,13 +164,17 @@ class BookResource extends Resource
                     ->sortable()
                     ->copyable(),
 
-                TextColumn::make('level')
+                TextColumn::make('level.name')
+                    ->placeholder('-')
                     ->label(__('Level'))
+                    ->formatStateUsing(fn ($state, $record) => $record->level?->label ?? $state)
                     ->badge()
                     ->color('info'),
 
-                TextColumn::make('category')
+                TextColumn::make('category.name')
+                    ->placeholder('-')
                     ->label(__('Category'))
+                    ->formatStateUsing(fn ($state, $record) => $record->category?->label ?? $state)
                     ->badge()
                     ->color('primary'),
 
@@ -213,13 +217,13 @@ class BookResource extends Resource
                     ->label(__('Publisher'))
                     ->relationship('publisher', 'name'),
 
-                SelectFilter::make('level')
+                SelectFilter::make('book_level_id')
                     ->label(__('Level'))
-                    ->options(BookLevel::class),
+                    ->options(fn () => BookLevel::options()),
 
-                SelectFilter::make('category')
+                SelectFilter::make('book_category_id')
                     ->label(__('Category'))
-                    ->options(BookCategory::class),
+                    ->options(fn () => BookCategory::options()),
             ])
             ->recordActions([
                 ViewAction::make(),

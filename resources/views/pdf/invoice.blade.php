@@ -238,12 +238,7 @@
 <body>
 
     {{-- Page Footer (fixed) --}}
-    <div class="page-footer">
-        Future Book Center &nbsp;|&nbsp;
-        Email: info@futurebookcenter.com &nbsp;|&nbsp;
-        Phone: +20 123 456 7890 &nbsp;|&nbsp;
-        www.futurebookcenter.com
-    </div>
+    @include('pdf.partials.company-footer')
 
     <div class="page-wrapper">
 

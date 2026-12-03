@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Database\Seeders\Concerns\Rand;
-use App\Enums\PaymentMethod;
+use App\Models\PaymentMethod;
 use App\Enums\StatementType;
 use App\Models\AccountStatement;
 use App\Models\Invoice;
@@ -21,13 +21,16 @@ class AccountStatementSeeder extends Seeder
 {
     use BuildsDocuments;
 
+    /** @var list<int>|null payment method ids */
+    private ?array $methods = null;
+
     public function run(): void
     {
         $payments = [];
 
         Invoice::with(['client', 'items.book'])->get()->each(function (Invoice $invoice) use (&$payments) {
             foreach ($this->plan($invoice->total, $invoice->date) as [$date, $amount]) {
-                $payments[] = $this->payment(StatementType::CLIENT, $invoice->client->payment_method, $date, $amount, $invoice->items->first()?->book?->currency_id) + [
+                $payments[] = $this->payment(StatementType::CLIENT, $invoice->client->payment_method_id, $date, $amount, $invoice->items->first()?->book?->currency_id) + [
                     'client_id' => $invoice->client_id,
                     'notes' => "Payment for {$invoice->invoice_number}",
                 ];
@@ -36,7 +39,7 @@ class AccountStatementSeeder extends Seeder
 
         PurchaseInvoice::with(['supplier', 'items.book'])->get()->each(function (PurchaseInvoice $invoice) use (&$payments) {
             foreach ($this->plan($invoice->total, $invoice->date) as [$date, $amount]) {
-                $payments[] = $this->payment(StatementType::SUPPLIER, $invoice->supplier->payment_method, $date, $amount, $invoice->items->first()?->book?->currency_id) + [
+                $payments[] = $this->payment(StatementType::SUPPLIER, $invoice->supplier->payment_method_id, $date, $amount, $invoice->items->first()?->book?->currency_id) + [
                     'supplier_id' => $invoice->supplier_id,
                     'notes' => "Payment for {$invoice->invoice_number}",
                 ];
@@ -83,21 +86,22 @@ class AccountStatementSeeder extends Seeder
         return [[$first, $amount]];
     }
 
-    private function payment(StatementType $type, ?PaymentMethod $preferred, Carbon $date, float $amount, ?int $currencyId): array
+    private function payment(StatementType $type, ?int $preferredId, Carbon $date, float $amount, ?int $currencyId): array
     {
-        $method = $preferred && Rand::chance(70)
-            ? $preferred
-            : Rand::pick(PaymentMethod::cases());
+        $methods = $this->methods ??= PaymentMethod::pluck('id')->all();
+
+        $methodId = $preferredId && Rand::chance(70)
+            ? $preferredId
+            : Rand::pick($methods);
 
         return [
             'type' => $type,
             'date' => $date,
             'amount' => $amount,
             'currency_id' => $currencyId,
-            'payment_method' => $method,
-            'reference' => match ($method) {
-                PaymentMethod::CHEQUE => 'CHQ-'.Rand::digits(6),
-                PaymentMethod::BANK_TRANSFER => 'TRX-'.Rand::letters(2).Rand::digits(8),
+            'payment_method_id' => $methodId,
+            'reference' => match ($methodId) {
+                2 => 'CARD-'.Rand::digits(4), // credit card: last 4 digits
                 default => null,
             },
         ];

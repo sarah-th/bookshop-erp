@@ -1,0 +1,123 @@
+Books whose ISBN (كود الصنف) is the same once dashes and spaces are removed.
+Both were imported as separate books; review and delete the extra one if they are the same book.
+
+977-6166-08-3          Lambs Tales From Shakeaspear B
+977-6166-083           Lamb Tales From Shakespeare BK
+
+977-6166-09-1          Lambs Tales Form Shake. ACT
+977-6166-091           Lamb Tales From Shakespeare AC
+
+978-1-107-61138-2      Cambridge Primary Science 1
+9781107611382          Science Learner’s Book 1
+
+978-1-107-61139-9      Cambridge Primary Science 2
+9781107611399          Science Learner’s Book 2
+
+978-1-107-61143-6      Primary Science Activity 2
+9781107611436          Science Activity Book 2
+
+978-1-107-61145-0      Primary Science Activity 3
+9781107611450          Science Activity Book 3
+
+978-1-107-61582-3      Cambridge Primary Mathematics2
+9781107615823          Pri Mathematics:Learners Book2
+
+978-1-107-61859-6      Cambridge Primary Mathematics6
+9781107618596          Pri Mathematics:Learners Book6
+
+978-1-107-63131-1      Cambridge Primary Mathematics1
+9781107631311          Pri Mathematics:Learners Book1
+
+978-1-107-63520-3      Global English 9 Activity
+9781107635203          Global English 9 Activity
+
+978-1-107-63822-8      Cambridge Primary Mathematics5
+9781107638228          Pri Mathematics:Learners Book5
+
+978-1-107-64375-8      Primary Science Activity 6
+9781107643758          Science Activity Book 6
+
+978-1-107-65665-9      Primary Science Activity 4
+9781107656659          Science Activity Book 4
+
+978-1-107-65897-4      Primary Science Activity 5
+9781107658974          Science Activity Book 5
+
+978-1-107-66202-5      Primary Science Teacher’s 6
+9781107662025          Science Teacher’s Resource 6
+
+978-1-107-66269-8      Cambridge Primary Mathematics4
+9781107662698          Pri Mathematics:Learners Book4
+
+978-1-107-66304-6      Cambridge Primary Science 5
+9781107663046          Science Learner’s Book 5
+
+978-1-107-66767-9      Cambridge Primary Mathematics3
+9781107667679          Pri Mathematics:Learners Book3
+
+978-1-107-67450-9      Cambridge Primary Science 4
+9781107674509          Science Learner’s Book 4
+
+978-1-107-68973-2      Cambr Global English Stage 9
+9781107689732          Cambr Global English Stage 9
+
+978-1-107-69436-1      Primary Mathematics Teacher’s6
+9781107694361          Mathematics Teacher’s Resourc6
+
+978-1-107-69980-9      Cambridge Primary Science 6
+9781107699809          Science Learner’s Book 6
+
+978-1-4082-7423-1      Great Expectations
+9781408274231          Great Expectations
+
+978-1-4479-2545-3      DAVID COPPERFIELD WITH MP3
+9781447925453          David Copperfield +CD
+
+978-1-84216-150-0      BEAUTY & THE BEAST SET (& CD)
+9781842161500          BEAUTY & THE BEAST SET (& CD)
+
+978-1-84216-653-6      BEAUTY & THE BEAST
+9781842166536          BEAUTY & THE BEAST
+
+978-1-84325-381-5      THE LION & THE MOUSE
+9781843253815          THE LION & THE MOUSE
+
+978-1-84325-501-7      The Ant & The Cricket Level 2
+9781843255017          THE ANT & THE CRICKET
+
+978-1-84325-720-2      A Trip to the Rainforest Lev 3
+9781843257202          A TRIP TO THE RAINFOREST
+
+978-1-84974-262-7      THE LION & THE MOUSE SET DVD
+9781849742627          The Lion and The Mouse With CD
+
+978-88-99279-15-8      THE MERCHANT OF VENICE
+9788899279158          Liberty The Merchant Of Venic
+
+978-9-957-37844-8      L amitie Nouvelle edition 5
+9789957378448          LAMITIE LE LIVRE 5 + ACT + PK
+
+978-960-379-830-9      Gulliver In Lilliput
+9789603798309          Gulliver In Lillput
+
+978-977-16-1446-3      A Tale of Two Cities
+9789771614463          Re Le 5 A Tale Of Two Cities
+
+978-977-444-077-9      Fun Times Book A
+9789774440779          Fun Times Student Book A
+
+978-977-444-078-6      Fun Times Work book A
+9789774440786          Fun Times Workbook A
+
+978-977-650-962-7      The PRISONER OF ZENDA
+978-977-65096-27       The PRISONER OF ZENDA Book A B
+
+978-9778420845         SCIENCE TOUR KG 1
+9789778420845          Science Tour KG 1
+
+978-9778420852         SCIENCE TOUR KG 2
+9789778420852          Science Tour KG 2
+
+9953-1-0553-7          ALL MY SONS
+9953-10553-7           ALL MY SONS
+

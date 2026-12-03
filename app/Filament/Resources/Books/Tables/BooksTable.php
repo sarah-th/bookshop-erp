@@ -20,10 +20,10 @@ class BooksTable
                     ->searchable(),
                 TextColumn::make('publisher.name')
                     ->searchable(),
-                TextColumn::make('level')
+                TextColumn::make('level.name')
                     ->badge()
                     ->searchable(),
-                TextColumn::make('category')
+                TextColumn::make('category.name')
                     ->badge()
                     ->searchable(),
                 TextColumn::make('current_quantity')

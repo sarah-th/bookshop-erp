@@ -2,8 +2,6 @@
 
 namespace App\Filament\Resources\Books\Schemas;
 
-use App\Enums\BookCategory;
-use App\Enums\BookLevel;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -23,11 +21,11 @@ class BookForm
                 Select::make('publisher_id')
                     ->relationship('publisher', 'name')
                     ->required(),
-                Select::make('level')
-                    ->options(BookLevel::class)
+                Select::make('book_level_id')
+                    ->relationship('level', 'name')
                     ->required(),
-                Select::make('category')
-                    ->options(BookCategory::class)
+                Select::make('book_category_id')
+                    ->relationship('category', 'name')
                     ->required(),
                 TextInput::make('current_quantity')
                     ->required()

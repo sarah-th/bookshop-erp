@@ -2,23 +2,27 @@
 
 namespace App\Models;
 
-use App\Enums\PaymentMethod;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Supplier extends Model
 {
+    // The id is the supplier's code (كود المورد) from "بيانات الموردين.xls".
     protected $fillable = [
         'name',
         'phone',
+        'fax',
         'address',
         'email',
-        'payment_method',
+        'is_local', // المورد محلى
+        'payment_method_id',
     ];
 
     protected $casts = [
-        'payment_method' => PaymentMethod::class,
+        'is_local' => 'boolean',
     ];
+
 
     public static function getModelLabel(): string
     {
@@ -33,5 +37,26 @@ class Supplier extends Model
     public function books(): HasMany
     {
         return $this->hasMany(Book::class);
+    }
+
+    public function purchaseInvoices(): HasMany
+    {
+        return $this->hasMany(PurchaseInvoice::class);
+    }
+
+    public function accountStatements(): HasMany
+    {
+        return $this->hasMany(AccountStatement::class);
+    }
+
+    /** Has books, purchase invoices or payments — the database then blocks deleting it. */
+    public function isInUse(): bool
+    {
+        return $this->books()->exists() || $this->purchaseInvoices()->exists() || $this->accountStatements()->exists();
+    }
+
+    public function paymentMethod(): BelongsTo
+    {
+        return $this->belongsTo(PaymentMethod::class);
     }
 }

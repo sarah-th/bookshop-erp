@@ -71,6 +71,14 @@ class ExcelDownload
             ->formatStateUsing(fn ($state) => $state ? \Illuminate\Support\Carbon::parse($state)->format('d/m/Y') : '');
     }
 
+    /** Boolean column, exported as a translated Yes / No. */
+    public static function yesNo(string $name, string $heading): Column
+    {
+        return Column::make($name)
+            ->heading($heading)
+            ->formatStateUsing(fn ($state) => $state ? __('Yes') : __('No'));
+    }
+
     /** Enum column, exported as its translated label (e.g. "نقدي" rather than "cash"). */
     public static function enum(string $name, string $heading): Column
     {

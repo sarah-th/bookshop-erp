@@ -37,7 +37,7 @@ class InvoiceSeeder extends Seeder
         $planned = array_merge($this->planFromQuotations(), $this->planDirectSales());
         usort($planned, fn ($a, $b) => $a['date'] <=> $b['date']);
 
-        $booksByCurrency = Book::whereNotNull('currency_id')->get()->groupBy('currency_id');
+        $booksByCurrency = Book::whereNotNull('currency_id')->where('cost', '>', 0)->get()->groupBy('currency_id');
         $egpId = Currency::where('code', 'EGP')->value('id');
 
         foreach ($planned as $plan) {

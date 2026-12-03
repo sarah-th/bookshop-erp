@@ -2,8 +2,6 @@
 
 namespace App\Reports;
 
-use App\Enums\BookCategory;
-use App\Enums\BookLevel;
 use App\Models\Currency;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Carbon;
@@ -155,13 +153,19 @@ class SalesSummary extends TabularReport
             'client' => ['invoices.client_id', 'clients.name', 'invoices.client_id'],
             'book' => ['books.id', 'books.name', 'books.isbn'],
             'publisher' => ['books.publisher_id', 'publishers.name', 'books.publisher_id'],
-            'category' => ['books.category', 'books.category', null],
-            'level' => ['books.level', 'books.level', null],
+            'category' => ['books.book_category_id', 'book_categories.name', 'book_categories.description'],
+            'level' => ['books.book_level_id', 'book_levels.name', 'book_levels.description'],
             'month' => [$month = $this->monthExpression(), $month, null],
         };
 
         if ($this->groupBy === 'client') {
             $query->join('clients', 'clients.id', '=', 'invoices.client_id');
+        }
+        if ($this->groupBy === 'level') {
+            $query->leftJoin('book_levels', 'book_levels.id', '=', 'books.book_level_id');
+        }
+        if ($this->groupBy === 'category') {
+            $query->leftJoin('book_categories', 'book_categories.id', '=', 'books.book_category_id');
         }
         if ($this->groupBy === 'publisher') {
             $query->leftJoin('publishers', 'publishers.id', '=', 'books.publisher_id');
@@ -178,8 +182,11 @@ class SalesSummary extends TabularReport
 
         $lines = $rows->map(fn ($row) => (object) [
             'key' => $row->group_key,
-            'code' => isset($row->group_code) ? (string) $row->group_code : null,
-            'label' => $this->labelFor($row->group_label),
+            'code' => $this->hasCode() && isset($row->group_code) ? (string) $row->group_code : null,
+            // Levels and categories: Arabic description in Arabic (kept in group_code), otherwise the English name.
+            'label' => in_array($this->groupBy, ['level', 'category'], true) && app()->getLocale() === 'ar' && filled($row->group_code ?? null)
+                ? (string) $row->group_code
+                : $this->labelFor($row->group_label),
             'invoices' => (int) $row->invoices,
             'quantity' => (int) $row->quantity,
             'gross' => round((float) $row->gross, 2),
@@ -194,8 +201,6 @@ class SalesSummary extends TabularReport
     private function labelFor(?string $value): string
     {
         return match ($this->groupBy) {
-            'category' => BookCategory::tryFrom((string) $value)?->getLabel() ?? (string) $value,
-            'level' => BookLevel::tryFrom((string) $value)?->getLabel() ?? (string) $value,
             'month' => Carbon::createFromFormat('Y-m-d', $value.'-01')->translatedFormat('F Y'),
             default => $value ?? '-',
         };

@@ -20,7 +20,7 @@ class QuotationSeeder extends Seeder
     public function run(): void
     {
         $clients = Client::all();
-        $booksByCurrency = Book::whereNotNull('currency_id')->get()->groupBy('currency_id');
+        $booksByCurrency = Book::whereNotNull('currency_id')->where('cost', '>', 0)->whereNotNull('supplier_id')->get()->groupBy('currency_id');
         $egpId = Currency::where('code', 'EGP')->value('id');
 
         $dates = collect(range(1, self::QUOTATIONS))

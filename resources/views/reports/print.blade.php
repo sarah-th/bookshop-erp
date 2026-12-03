@@ -26,6 +26,7 @@
         .header img { width: 120px; height: auto; }
         .header h1 { font-size: 20px; color: #1e3a5f; }
         .header .sub { margin-top: 4px; color: #4b5563; font-size: 12px; }
+        .header .sub.contact { font-size: 11px; }
 
         .meta { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 12px 0; font-size: 12px; }
         .meta strong { color: #111827; }
@@ -66,7 +67,11 @@
     <div class="header">
         <div>
             <h1>{{ $report->title() }}</h1>
-            <div class="sub">Future Book Center</div>
+            @php($company = \App\Models\CompanySetting::current())
+            <div class="sub">{{ $company->name }}</div>
+            @if ($company->contactLines())
+                <div class="sub contact">{{ implode('  |  ', $company->contactLines()) }}</div>
+            @endif
         </div>
         <img src="{{ asset('images/FBC_logo_darkblue.png') }}" alt="Future Book Center">
     </div>
