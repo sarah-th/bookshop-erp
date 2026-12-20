@@ -43,6 +43,31 @@ class Book extends Model
         return $this->hasMany(QuotationItem::class);
     }
 
+    public function invoiceItems(): HasMany
+    {
+        return $this->hasMany(InvoiceItem::class);
+    }
+
+    public function purchaseInvoiceItems(): HasMany
+    {
+        return $this->hasMany(PurchaseInvoiceItem::class);
+    }
+
+    public function orderRequestItems(): HasMany
+    {
+        return $this->hasMany(OrderRequestItem::class);
+    }
+
+    /**
+     * Used on an order request, quotation, invoice or purchase invoice. Such a book
+     * can't be deleted: it would remove those document lines (or the database refuses).
+     */
+    public function isInUse(): bool
+    {
+        return $this->orderRequestItems()->exists() || $this->quotationItems()->exists()
+            || $this->invoiceItems()->exists() || $this->purchaseInvoiceItems()->exists();
+    }
+
     public function currency(): BelongsTo
     {
         return $this->belongsTo(Currency::class);

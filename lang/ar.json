@@ -256,5 +256,7 @@
     "Order Number": "رقم الطلب",
     "Create Purchase Invoice": "إنشاء فاتورة مشتريات",
     "All books in an order request must have the same currency.": "يجب أن تكون كل الكتب في طلب الشراء بنفس العملة.",
-    "These suppliers have books, order requests, purchase invoices or payments and cannot be deleted: :names": "هؤلاء الموردون لديهم كتب أو طلبات شراء أو فواتير مشتريات أو مدفوعات ولا يمكن حذفهم: :names"
+    "These suppliers have books, order requests, purchase invoices or payments and cannot be deleted: :names": "هؤلاء الموردون لديهم كتب أو طلبات شراء أو فواتير مشتريات أو مدفوعات ولا يمكن حذفهم: :names",
+    "Book in use": "الكتاب مستخدم",
+    "These books are used on order requests, quotations or invoices and cannot be deleted: :names": "هذه الكتب مستخدمة في طلبات شراء أو عروض أسعار أو فواتير ولا يمكن حذفها: :names"
 }

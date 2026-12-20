@@ -13,7 +13,7 @@ class EditBook extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            BookResource::guardDelete(DeleteAction::make()),
         ];
     }
 

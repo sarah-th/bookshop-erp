@@ -16,7 +16,9 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
+use Illuminate\Support\Collection;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -228,13 +230,49 @@ class BookResource extends Resource
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make(),
-                DeleteAction::make()->visible(fn () => FilamentAuth::isAdmin()),
+                self::guardDelete(DeleteAction::make()),
             ])
             ->bulkActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make()->visible(fn () => FilamentAuth::isAdmin()),
+                    self::guardBulkDelete(DeleteBulkAction::make()),
                 ]),
             ]);
+    }
+
+    /** Admin-only delete that refuses books used on order requests, quotations or invoices. */
+    public static function guardDelete(DeleteAction $action): DeleteAction
+    {
+        return $action
+            ->visible(fn () => FilamentAuth::isAdmin())
+            ->before(function (DeleteAction $action, Book $record) {
+                if ($record->isInUse()) {
+                    self::notifyInUse([$record->name]);
+                    $action->cancel();
+                }
+            });
+    }
+
+    public static function guardBulkDelete(DeleteBulkAction $action): DeleteBulkAction
+    {
+        return $action
+            ->visible(fn () => FilamentAuth::isAdmin())
+            ->before(function (DeleteBulkAction $action, Collection $records) {
+                $inUse = $records->filter(fn (Book $book) => $book->isInUse());
+
+                if ($inUse->isNotEmpty()) {
+                    self::notifyInUse($inUse->pluck('name')->all());
+                    $action->cancel();
+                }
+            });
+    }
+
+    private static function notifyInUse(array $names): void
+    {
+        Notification::make()
+            ->title(__('Book in use'))
+            ->body(__('These books are used on order requests, quotations or invoices and cannot be deleted: :names', ['names' => implode(', ', $names)]))
+            ->danger()
+            ->send();
     }
 
     public static function getRelations(): array
