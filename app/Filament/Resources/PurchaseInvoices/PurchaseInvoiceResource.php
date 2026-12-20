@@ -11,6 +11,7 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -72,6 +73,8 @@ class PurchaseInvoiceResource extends Resource
                             ->unique(ignoreRecord: true)
                             ->disabled()
                             ->dehydrated(),
+
+                        Hidden::make('order_request_id'), // set when created from an order request
 
                         Select::make('supplier_id')
                             ->label(__('Supplier'))
@@ -173,6 +176,7 @@ class PurchaseInvoiceResource extends Resource
                                     ->label(__('Discount %'))
                                     ->numeric()
                                     ->default(0)
+                                    ->dehydrateStateUsing(fn ($state) => filled($state) ? $state : 0) // an emptied field saves as 0
                                     ->suffix('%')
                                     ->minValue(0)
                                     ->maxValue(100)
@@ -226,6 +230,7 @@ class PurchaseInvoiceResource extends Resource
                             ->label(__('General Discount %'))
                             ->numeric()
                             ->default(0)
+                            ->dehydrateStateUsing(fn ($state) => filled($state) ? $state : 0) // an emptied field saves as 0
                             ->suffix('%')
                             ->minValue(0)
                             ->maxValue(100)

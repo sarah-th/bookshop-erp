@@ -234,6 +234,7 @@
             padding-top: 8px;
         }
     </style>
+    @include('pdf.partials.document-styles')
 </head>
 <body>
 
@@ -242,76 +243,48 @@
 
     <div class="page-wrapper">
 
-        {{-- ══ HEADER ══ --}}
-        <table class="header-table">
+        {{-- ══ HEADER: logo + document title ══ --}}
+        <table class="doc-header">
             <tr>
-                {{-- Logo --}}
-                <!-- <td class="logo-cell">
-                    <div class="logo-placeholder">
-                        FCB<br>Future<br>Book<br>Center
-                    </div>
-                </td> -->
-
-                {{-- Quotation Title --}}
-                <td class="title-cell">
-                    <div class="quotation-title-box">
-                        <table>
-                            <tr>
-                                <td style="font-size:18px; font-weight:bold;">Purchase Invoice</td>
-                                <td class="quotation-number-box">{{ $invoice->invoice_number }}</td>
-                            </tr>
-                        </table>
-                    </div>
-                </td>
-
-                {{-- Company logo --}}
-                <td class="company-name-cell">
-                    <!-- <div class="company-name-ar">المكتبــة الدوليــة للغـات</div> -->
-                    <div style="text-align: center;">
-                        @include('pdf.partials.company-logo')
-                    </div>
-                </td>
-            </tr>
-        </table>
-
-        <hr style="border: 1px solid #aaa; margin: 10px 0;">
-
-        {{-- ══ ADDRESS & META ══ --}}
-        <table class="address-table">
-            <tr>
-                {{-- Billing Address --}}
-                <!-- <td class="address-col">
-                    <h4>Supplier Info</h4>
-                    <p style="font-weight:bold;">@ar($invoice->supplier->name, 40)</p>
-                    <p>@ar($invoice->supplier->address, 40)</p>
-                    <p>{{ $invoice->supplier->phone }}</p>
-                    <p>{{ $invoice->supplier->email }}</p>
-                </td> -->
-
-                {{-- Meta Info --}}
-                <td class="meta-col">
-                    <table class="meta-table">
-                        <tr>
-                            <td class="meta-label">Date:</td>
-                            <td>{{ $invoice->date->format('d/m/Y') }}</td>
-                        </tr>
+                <td class="doc-logo-cell">@include('pdf.partials.company-logo')</td>
+                <td class="doc-title-cell">
+                    <div class="doc-title">PURCHASE INVOICE</div>
+                    <table class="doc-meta">
+                        <tr><td class="doc-meta-label">Invoice No.</td><td class="doc-meta-value">{{ $invoice->invoice_number }}</td></tr>
+                        <tr><td class="doc-meta-label">Date</td><td class="doc-meta-value">{{ $invoice->date->format('d/m/Y') }}</td></tr>
+                        @if ($invoice->due_date)
+                            <tr><td class="doc-meta-label">Due Date</td><td class="doc-meta-value">{{ $invoice->due_date->format('d/m/Y') }}</td></tr>
+                        @endif
+                        @if ($invoice->orderRequest)
+                            <tr><td class="doc-meta-label">Order Request</td><td class="doc-meta-value">{{ $invoice->orderRequest->order_number }}</td></tr>
+                        @endif
                     </table>
                 </td>
             </tr>
         </table>
 
-        {{-- ══ ITEMS TABLE ══ --}}
+        <hr style="border: 1px solid #aaa; margin: 10px 0 0;">
+
+        {{-- ══ SUPPLIER (once, instead of on every row) and where the books are delivered ══ --}}
+        <table class="party-table">
+            <tr>
+                <td class="party-cell">@include('pdf.partials.party-box', ['title' => 'Supplier', 'party' => $invoice->supplier])</td>
+                <td class="party-gap"></td>
+                <td class="party-cell">@include('pdf.partials.party-box', ['title' => 'Shipping Address', 'party' => \App\Models\CompanySetting::current()])</td>
+            </tr>
+        </table>
+
+        {{-- ══ ITEMS ══ --}}
         <table class="items-table">
             <thead>
                 <tr>
                     <th style="width:18%;">Publisher</th>
-                    <th style="width:15%;">ISBN</th>
-                    <th style="width:32%;">Title</th>
-                    <th style="width:13%;">Supplier Ref.</th>
-                    <th style="width:5%;">QTY</th>
-                    <th style="width:8%;">Unit Price</th>
+                    <th style="width:16%;">ISBN</th>
+                    <th style="width:38%;">Title</th>
+                    <th style="width:6%;">QTY</th>
+                    <th style="width:9%;">Unit Price</th>
                     <th style="width:5%;">Disc. %</th>
-                    <th style="width:9%;">Net Value</th>
+                    <th style="width:10%;">Net Value</th>
                 </tr>
             </thead>
             <tbody>
@@ -319,8 +292,7 @@
                 <tr>
                     <td>@ar($item->book->publisher->name ?? '-', 20)</td>
                     <td class="text-center">{{ $item->book->isbn }}</td>
-                    <td>@ar($item->book->name, 38)</td>
-                    <td class="text-center">@ar($invoice->supplier->name, 14)</td>
+                    <td>@ar($item->book->name, 45)</td>
                     <td class="text-center">{{ $item->quantity }}</td>
                     <td class="text-right">{{ number_format($item->unit_price, 2) }}</td>
                     <td class="text-center">{{ $item->discount }}</td>
@@ -328,28 +300,25 @@
                 </tr>
                 @endforeach
 
-                {{-- Totals Row --}}
+                {{-- Totals: subtotal, then general discount and net total when there is one --}}
                 <tr class="totals-row">
-                    <td colspan="3"></td>
-                    <td class="text-center">Total Books:</td>
+                    <td colspan="2"></td>
+                    <td class="text-right">Total Books:</td>
                     <td class="text-center">{{ $invoice->items->sum('quantity') }}</td>
-                    <td></td>
-                    <td class="text-right">Total:</td>
-                    <td class="text-right">{{ number_format($invoice->total, 2) }}</td>
+                    <td colspan="2" class="text-right">{{ $invoice->general_discount > 0 ? 'Subtotal:' : 'Total:' }}</td>
+                    <td class="text-right">{{ number_format($invoice->general_discount > 0 ? $invoice->subtotal : $invoice->total, 2) }}</td>
                 </tr>
 
                 @if($invoice->general_discount > 0)
                 <tr class="totals-row">
-                    <td colspan="5"></td>
+                    <td colspan="4"></td>
                     <td colspan="2" class="text-right">General Discount ({{ $invoice->general_discount }}%):</td>
                     <td class="text-right">- {{ number_format($invoice->general_discount_amount, 2) }}</td>
                 </tr>
                 <tr class="totals-row">
-                    <td colspan="5"></td>
+                    <td colspan="4"></td>
                     <td colspan="2" class="text-right">Net Total:</td>
-                    <td class="text-right" style="font-size:12px;">
-                        {{ number_format($invoice->total, 2) }}
-                    </td>
+                    <td class="text-right" style="font-size:12px;">{{ number_format($invoice->total, 2) }}</td>
                 </tr>
                 @endif
             </tbody>

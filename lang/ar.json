@@ -248,5 +248,13 @@
     "Contact Information": "طرق الاتصال بالشركة",
     "Website": "الموقع الإلكتروني",
     "Saved": "تم الحفظ",
-    "Printed on invoices, quotations, purchase invoices, reports and the website. Empty fields are not printed.": "تظهر في الفواتير وعروض الأسعار وفواتير المشتريات والتقارير والموقع. الحقول الفارغة لا تُطبع."
+    "Printed on invoices, quotations, purchase invoices, reports and the website. Empty fields are not printed.": "تظهر في الفواتير وعروض الأسعار وفواتير المشتريات والتقارير والموقع. الحقول الفارغة لا تُطبع.",
+    "Order Request": "طلب شراء",
+    "Order Requests": "طلبات الشراء",
+    "Order Request Information": "بيانات طلب الشراء",
+    "Order Request Items": "أصناف طلب الشراء",
+    "Order Number": "رقم الطلب",
+    "Create Purchase Invoice": "إنشاء فاتورة مشتريات",
+    "All books in an order request must have the same currency.": "يجب أن تكون كل الكتب في طلب الشراء بنفس العملة.",
+    "These suppliers have books, order requests, purchase invoices or payments and cannot be deleted: :names": "هؤلاء الموردون لديهم كتب أو طلبات شراء أو فواتير مشتريات أو مدفوعات ولا يمكن حذفهم: :names"
 }

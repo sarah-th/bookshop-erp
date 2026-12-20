@@ -44,15 +44,21 @@ class Supplier extends Model
         return $this->hasMany(PurchaseInvoice::class);
     }
 
+    public function orderRequests(): HasMany
+    {
+        return $this->hasMany(OrderRequest::class);
+    }
+
     public function accountStatements(): HasMany
     {
         return $this->hasMany(AccountStatement::class);
     }
 
-    /** Has books, purchase invoices or payments — the database then blocks deleting it. */
+    /** Has books, order requests, purchase invoices or payments — the database then blocks deleting it. */
     public function isInUse(): bool
     {
-        return $this->books()->exists() || $this->purchaseInvoices()->exists() || $this->accountStatements()->exists();
+        return $this->books()->exists() || $this->orderRequests()->exists()
+            || $this->purchaseInvoices()->exists() || $this->accountStatements()->exists();
     }
 
     public function paymentMethod(): BelongsTo

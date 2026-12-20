@@ -203,7 +203,7 @@ class SupplierResource extends Resource
     {
         Notification::make()
             ->title(__('Supplier in use'))
-            ->body(__('These suppliers have books, purchase invoices or payments and cannot be deleted: :names', ['names' => implode(', ', $names)]))
+            ->body(__('These suppliers have books, order requests, purchase invoices or payments and cannot be deleted: :names', ['names' => implode(', ', $names)]))
             ->danger()
             ->send();
     }

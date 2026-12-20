@@ -31,6 +31,13 @@ class ViewPurchaseInvoice extends ViewRecord
                         TextEntry::make('supplier.name')
                             ->label(__('Supplier')),
 
+                        TextEntry::make('orderRequest.order_number')
+                            ->label(__('Order Request'))
+                            ->placeholder('-')
+                            ->url(fn ($record) => $record->orderRequest
+                                ? \App\Filament\Resources\OrderRequests\OrderRequestResource::getUrl('view', ['record' => $record->orderRequest])
+                                : null),
+
                         TextEntry::make('date')
                             ->label(__('Date'))
                             ->date('d/m/Y'),

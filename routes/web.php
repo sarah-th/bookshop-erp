@@ -37,6 +37,12 @@ Route::middleware('auth')->group(function () {
         return $pdf->stream('invoice-' . $invoice->invoice_number . '.pdf');
     })->name('purchase_invoice.print');
 
+    Route::get('/order_request/{order}/print', function (\App\Models\OrderRequest $order) {
+        $order->load('supplier', 'items.book.publisher');
+        $pdf = Pdf::loadView('pdf.order_request', compact('order'));
+        return $pdf->stream('order-request-' . $order->order_number . '.pdf');
+    })->name('order_request.print');
+
     // Print view for every report page (browser print, so Arabic renders correctly).
     Route::get('/admin/reports/{report}/print', function (Request $request, string $report) {
         $page = ReportPage::findByKey($report) ?? abort(404);

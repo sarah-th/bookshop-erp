@@ -11,6 +11,7 @@ class PurchaseInvoice extends Model
 {
     protected $fillable = [
         'invoice_number',
+        'order_request_id',
         'supplier_id',
         'date',
         'due_date',
@@ -31,6 +32,12 @@ class PurchaseInvoice extends Model
         $last = static::latest('id')->value('invoice_number');
         $next = $last ? ((int) substr($last, 4)) + 1 : 1;
         return 'PIN-' . str_pad($next, 5, '0', STR_PAD_LEFT);
+    }
+
+    /** The order request this invoice was created from, if any. */
+    public function orderRequest(): BelongsTo
+    {
+        return $this->belongsTo(OrderRequest::class);
     }
 
     public function supplier(): BelongsTo

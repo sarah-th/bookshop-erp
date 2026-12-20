@@ -185,6 +185,7 @@ class QuotationResource extends Resource
                                     ->label(__('Discount %'))
                                     ->numeric()
                                     ->default(0)
+                                    ->dehydrateStateUsing(fn ($state) => filled($state) ? $state : 0) // an emptied field saves as 0
                                     ->suffix('%')
                                     ->minValue(0)
                                     ->maxValue(100)
@@ -223,6 +224,7 @@ class QuotationResource extends Resource
                             ->label(__('General Discount %'))
                             ->numeric()
                             ->default(0)
+                            ->dehydrateStateUsing(fn ($state) => filled($state) ? $state : 0) // an emptied field saves as 0
                             ->suffix('%')
                             ->minValue(0)
                             ->maxValue(100)
