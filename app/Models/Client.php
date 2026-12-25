@@ -36,15 +36,21 @@ class Client extends Model
         return $this->hasMany(Invoice::class);
     }
 
+    public function bookOrders(): HasMany
+    {
+        return $this->hasMany(BookOrder::class);
+    }
+
     public function accountStatements(): HasMany
     {
         return $this->hasMany(AccountStatement::class);
     }
 
-    /** Has invoices, quotations or payments — the database then blocks deleting it. */
+    /** Has invoices, quotations, book orders or payments — the database then blocks deleting it. */
     public function isInUse(): bool
     {
-        return $this->invoices()->exists() || $this->quotations()->exists() || $this->accountStatements()->exists();
+        return $this->invoices()->exists() || $this->quotations()->exists()
+            || $this->bookOrders()->exists() || $this->accountStatements()->exists();
     }
 
     public function paymentMethod(): BelongsTo

@@ -220,7 +220,7 @@ class ClientResource extends Resource
     {
         Notification::make()
             ->title(__('Client in use'))
-            ->body(__('These clients have invoices, quotations or payments and cannot be deleted: :names', ['names' => implode(', ', $names)]))
+            ->body(__('These clients have invoices, quotations, book orders or payments and cannot be deleted: :names', ['names' => implode(', ', $names)]))
             ->danger()
             ->send();
     }

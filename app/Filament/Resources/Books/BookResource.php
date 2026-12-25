@@ -270,7 +270,7 @@ class BookResource extends Resource
     {
         Notification::make()
             ->title(__('Book in use'))
-            ->body(__('These books are used on order requests, quotations or invoices and cannot be deleted: :names', ['names' => implode(', ', $names)]))
+            ->body(__('These books are used on order requests, book orders, quotations or invoices and cannot be deleted: :names', ['names' => implode(', ', $names)]))
             ->danger()
             ->send();
     }

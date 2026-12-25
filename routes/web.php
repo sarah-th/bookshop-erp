@@ -43,6 +43,19 @@ Route::middleware('auth')->group(function () {
         return $pdf->stream('order-request-' . $order->order_number . '.pdf');
     })->name('order_request.print');
 
+    Route::get('/book_order/{bookOrder}/print', function (\App\Models\BookOrder $bookOrder) {
+        $order = $bookOrder->load('client', 'items.book.publisher');
+        $pdf = Pdf::loadView('pdf.book_order', compact('order'));
+        return $pdf->stream('book-order-' . $order->order_number . '.pdf');
+    })->name('book_order.print');
+
+    // The book order's attached file, kept privately in storage/app/private/book-orders.
+    Route::get('/book_order/{bookOrder}/attachment', function (\App\Models\BookOrder $bookOrder) {
+        abort_unless($bookOrder->hasAttachment(), 404);
+        return \Illuminate\Support\Facades\Storage::disk(\App\Models\BookOrder::ATTACHMENT_DISK)
+            ->download($bookOrder->attachment_path, $bookOrder->attachmentDownloadName());
+    })->name('book_order.attachment');
+
     // Print view for every report page (browser print, so Arabic renders correctly).
     Route::get('/admin/reports/{report}/print', function (Request $request, string $report) {
         $page = ReportPage::findByKey($report) ?? abort(404);
