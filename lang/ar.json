@@ -258,5 +258,16 @@
     "All books in an order request must have the same currency.": "يجب أن تكون كل الكتب في طلب الشراء بنفس العملة.",
     "These suppliers have books, order requests, purchase invoices or payments and cannot be deleted: :names": "هؤلاء الموردون لديهم كتب أو طلبات شراء أو فواتير مشتريات أو مدفوعات ولا يمكن حذفهم: :names",
     "Book in use": "الكتاب مستخدم",
-    "These books are used on order requests, quotations or invoices and cannot be deleted: :names": "هذه الكتب مستخدمة في طلبات شراء أو عروض أسعار أو فواتير ولا يمكن حذفها: :names"
+    "These books are used on order requests, quotations or invoices and cannot be deleted: :names": "هذه الكتب مستخدمة في طلبات شراء أو عروض أسعار أو فواتير ولا يمكن حذفها: :names",
+    "Book Order": "طلب كتب",
+    "Book Orders": "طلبات الكتب",
+    "Book Order Information": "بيانات طلب الكتب",
+    "Attachment": "المرفق",
+    "Optional. PDF, Word, Excel, CSV or image, up to 10 MB.": "اختياري. ملف PDF أو Word أو Excel أو CSV أو صورة، حتى 10 ميجابايت.",
+    "Book (ISBN — Title)": "الكتاب (الرقم الدولي — العنوان)",
+    "Total Quantity": "إجمالي الكمية",
+    "Download Attachment": "تحميل المرفق",
+    "Title": "العنوان",
+    "These clients have invoices, quotations, book orders or payments and cannot be deleted: :names": "هؤلاء العملاء لديهم فواتير أو عروض أسعار أو طلبات كتب أو مدفوعات ولا يمكن حذفهم: :names",
+    "These books are used on order requests, book orders, quotations or invoices and cannot be deleted: :names": "هذه الكتب مستخدمة في طلبات شراء أو طلبات كتب أو عروض أسعار أو فواتير ولا يمكن حذفها: :names"
 }

@@ -238,29 +238,19 @@
 </head>
 <body>
 
-    {{-- Page Footer (fixed) --}}
-    @include('pdf.partials.company-footer')
+    {{-- Company details are in the header, so there is no page footer. --}}
 
     <div class="page-wrapper">
 
-        {{-- ══ HEADER: logo + document title ══ --}}
-        <table class="doc-header">
-            <tr>
-                <td class="doc-logo-cell">@include('pdf.partials.company-logo')</td>
-                <td class="doc-title-cell">
-                    <div class="doc-title">QUOTATION</div>
-                    <table class="doc-meta">
-                        <tr><td class="doc-meta-label">Quotation No.</td><td class="doc-meta-value">{{ $quotation->quotation_number }}</td></tr>
-                        <tr><td class="doc-meta-label">Date</td><td class="doc-meta-value">{{ $quotation->date->format('d/m/Y') }}</td></tr>
-                        @if ($quotation->valid_until)
-                            <tr><td class="doc-meta-label">Valid Until</td><td class="doc-meta-value">{{ $quotation->valid_until->format('d/m/Y') }}</td></tr>
-                        @endif
-                    </table>
-                </td>
-            </tr>
-        </table>
-
-        <hr style="border: 1px solid #aaa; margin: 10px 0 0;">
+        {{-- ══ HEADER: logo + company details, document title + details ══ --}}
+        @include('pdf.partials.document-header', [
+            'title' => 'QUOTATION',
+            'meta'  => [
+            'Quotation No.' => $quotation->quotation_number,
+            'Date'          => $quotation->date->format('d/m/Y'),
+            'Valid Until'   => $quotation->valid_until?->format('d/m/Y'),
+        ],
+        ])
 
         {{-- ══ CLIENT (once, instead of on every row) ══ --}}
         <table class="party-table">

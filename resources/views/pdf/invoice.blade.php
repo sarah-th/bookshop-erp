@@ -210,6 +210,10 @@
             width: 60%;
         }
 
+        /* No notes column: only the signature box, kept on the right */
+        .footer-table-sign-only { border: none; }
+        .footer-table-sign-only td.footer-spacer { width: 60%; border: none; }
+
         .footer-sign {
             width: 40%;
         }
@@ -238,29 +242,19 @@
 </head>
 <body>
 
-    {{-- Page Footer (fixed) --}}
-    @include('pdf.partials.company-footer')
+    {{-- Company details are in the header on invoices, so there is no page footer. --}}
 
     <div class="page-wrapper">
 
-        {{-- ══ HEADER: logo + document title ══ --}}
-        <table class="doc-header">
-            <tr>
-                <td class="doc-logo-cell">@include('pdf.partials.company-logo')</td>
-                <td class="doc-title-cell">
-                    <div class="doc-title">INVOICE</div>
-                    <table class="doc-meta">
-                        <tr><td class="doc-meta-label">Invoice No.</td><td class="doc-meta-value">{{ $invoice->invoice_number }}</td></tr>
-                        <tr><td class="doc-meta-label">Date</td><td class="doc-meta-value">{{ $invoice->date->format('d/m/Y') }}</td></tr>
-                        @if ($invoice->quotation)
-                            <tr><td class="doc-meta-label">Quotation</td><td class="doc-meta-value">{{ $invoice->quotation->quotation_number }}</td></tr>
-                        @endif
-                    </table>
-                </td>
-            </tr>
-        </table>
-
-        <hr style="border: 1px solid #aaa; margin: 10px 0 0;">
+        {{-- ══ HEADER: logo + company details, document title + details ══ --}}
+        @include('pdf.partials.document-header', [
+            'title' => 'INVOICE',
+            'meta'  => [
+            'Invoice No.' => $invoice->invoice_number,
+            'Date'        => $invoice->date->format('d/m/Y'),
+            'Quotation'   => $invoice->quotation?->quotation_number,
+        ],
+        ])
 
         {{-- ══ CLIENT (once, instead of on every row) ══ --}}
         <table class="party-table">
@@ -321,19 +315,21 @@
             </tbody>
         </table>
 
+        {{-- ══ NOTES (only when filled in) ══ --}}
+        @if (filled($invoice->notes))
+            <div class="doc-notes"><span class="doc-notes-label">Notes:</span> @ar($invoice->notes, 100)</div>
+        @endif
+
+        {{-- ══ CLOSING NOTE ══ --}}
+        <div class="doc-closing-note">
+            Please note that the electronic invoice will be issued after making sure of receiving the items in full.
+        </div>
+
         {{-- ══ FOOTER TABLE ══ --}}
-        <table class="footer-table">
+        <table class="footer-table footer-table-sign-only">
             <tr>
-                {{-- Notes --}}
-                <td class="footer-notes">
-                    <p>Delivery Period: 6-8 weeks from receiving the stamped order</p>
-                    <p>Validity period: 15 days from: {{ $invoice->date->format('d/m/Y') }}</p>
-                    @if($invoice->notes)
-                        <p style="margin-top:5px;">@ar($invoice->notes, 80)</p>
-                    @endif
-                    <p>Payment Terms: 50% in advance, 25% after one month from order date, 25% on delivery</p>
-                    <p>Prices may change without prior notice</p>
-                </td>
+                {{-- Notes column is on quotations only; this keeps the signature box on the right. --}}
+                <td class="footer-spacer"></td>
 
                 {{-- Signature --}}
                 <td class="footer-sign">
@@ -348,6 +344,7 @@
                 </td>
             </tr>
         </table>
+
     </div>
 </body>
 </html>

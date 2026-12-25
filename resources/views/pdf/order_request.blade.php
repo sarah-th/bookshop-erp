@@ -210,6 +210,10 @@
             width: 60%;
         }
 
+        /* No notes column: only the signature box, kept on the right */
+        .footer-table-sign-only { border: none; }
+        .footer-table-sign-only td.footer-spacer { width: 60%; border: none; }
+
         .footer-sign {
             width: 40%;
         }
@@ -238,29 +242,19 @@
 </head>
 <body>
 
-    {{-- Page Footer (fixed) --}}
-    @include('pdf.partials.company-footer')
+    {{-- Company details are in the header, so there is no page footer. --}}
 
     <div class="page-wrapper">
 
-        {{-- ══ HEADER: logo + document title ══ --}}
-        <table class="doc-header">
-            <tr>
-                <td class="doc-logo-cell">@include('pdf.partials.company-logo')</td>
-                <td class="doc-title-cell">
-                    <div class="doc-title">ORDER REQUEST</div>
-                    <table class="doc-meta">
-                        <tr><td class="doc-meta-label">Order No.</td><td class="doc-meta-value">{{ $order->order_number }}</td></tr>
-                        <tr><td class="doc-meta-label">Date</td><td class="doc-meta-value">{{ $order->date->format('d/m/Y') }}</td></tr>
-                        @if ($order->valid_until)
-                            <tr><td class="doc-meta-label">Valid Until</td><td class="doc-meta-value">{{ $order->valid_until->format('d/m/Y') }}</td></tr>
-                        @endif
-                    </table>
-                </td>
-            </tr>
-        </table>
-
-        <hr style="border: 1px solid #aaa; margin: 10px 0 0;">
+        {{-- ══ HEADER: logo + company details, document title + details ══ --}}
+        @include('pdf.partials.document-header', [
+            'title' => 'ORDER REQUEST',
+            'meta'  => [
+            'Order No.'   => $order->order_number,
+            'Date'        => $order->date->format('d/m/Y'),
+            'Valid Until' => $order->valid_until?->format('d/m/Y'),
+        ],
+        ])
 
         {{-- ══ SUPPLIER (once, instead of on every row) and where the books are delivered ══ --}}
         <table class="party-table">
@@ -321,18 +315,16 @@
             </tbody>
         </table>
 
+        {{-- ══ NOTES (only when filled in) ══ --}}
+        @if (filled($order->notes))
+            <div class="doc-notes"><span class="doc-notes-label">Notes:</span> @ar($order->notes, 100)</div>
+        @endif
+
         {{-- ══ FOOTER TABLE ══ --}}
-        <table class="footer-table">
+        <table class="footer-table footer-table-sign-only">
             <tr>
-                {{-- Notes --}}
-                <td class="footer-notes">
-                    <p><strong>Notes:</strong></p>
-                    @if($order->notes)
-                        <p style="margin-top:5px;">@ar($order->notes, 80)</p>
-                    @else
-                        <p>-</p>
-                    @endif
-                </td>
+                {{-- Notes column is on quotations only; this keeps the signature box on the right. --}}
+                <td class="footer-spacer"></td>
 
                 {{-- Signature --}}
                 <td class="footer-sign">
